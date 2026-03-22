@@ -324,7 +324,7 @@ SIGNING ?= yes
 SIGSTORE ?= yes
 NATIVE_TARGET_NAME ?= nativeOptimizedCompile
 CLI_DISTPATH ?= ./packages/cli/build/dist/release
-BUILD_ARGS += -Pelide.buildMode=prod -Pelide.stamp=true -Pelide.release=true -Pelide.strict=true
+BUILD_ARGS += -Pelide.buildMode=release -Pelide.stamp=true -Pelide.release=true -Pelide.strict=true
 CLI_RELEASE_TARGETS ?= cli-local cli-release-artifacts
 else
 ifeq ($(BUILD_MODE),debug)
