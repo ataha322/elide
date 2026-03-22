@@ -658,7 +658,9 @@ pub fn setup_cc() -> Build {
   let mut build = Build::new();
   let custom_cc = var("CC");
   if let Ok(cc) = custom_cc {
-    build.compiler(cc.clone());
+    if !cc.is_empty() {
+      build.compiler(cc.clone());
+    }
   }
   build
     // Defines & Compiler Settings
