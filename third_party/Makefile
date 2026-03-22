@@ -57,7 +57,7 @@ UNAME_P := $(shell uname -p)
 CMAKE_BUILD = $(MAKE)
 CMAKE_INSTALL = $(MAKE) install
 
-JOBS ?= $(shell nproc)
+JOBS ?= $(shell nproc 2>/dev/null || sysctl -n hw.ncpu)
 
 ifneq ($(NINJA),)
 ifeq ($(USE_NINJA),yes)
